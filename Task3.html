@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: palegoldenrod;
+        }
+
+        #div {
+            position:absolute;
+            border: 1px solid black;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        p {
+            margin: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit eaque repellat dolor sint dolorum doloribus
+            porro impedit quos necessitatibus cupiditate? Repellendus iusto eum pariatur sit minus nemo doloremque
+            sapiente assumenda.</p>
+    </div>
+    <script>
+        const div = document.getElementById("div");
+        const div1 = document.getElementById("div1");
+        let flag = false;
+        function mouseUp(event) {
+            flag = false;
+        }
+        function mouseDown(event) {
+            flag = true;
+        }
+        function changeSize(event) {
+            if (flag) {
+                event.currentTarget.style.width = event.clientX  + "px";
+                event.currentTarget.style.height = event.clientY + "px";
+                event.currentTarget.style.paddingBottom = event.clientY  + "px";
+                event.currentTarget.style.paddingRight = event.clientX + "px";
+            }
+        }
+        div.addEventListener("mousedown", mouseDown);
+        div.addEventListener("mouseup", mouseUp)
+        div.addEventListener("mousemove", changeSize);
+    </script>
+</body>
+
+</html>

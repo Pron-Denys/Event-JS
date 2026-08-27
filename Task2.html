@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ol {
+            background-color:lightpink;
+        }
+    </style>
+</head>
+<body>
+    <ol id="list">
+        <li><div>"Java Script for Kids: A Playful Introduction to Programming" by Nick Morgan</div></li>
+        <li><div>"Elequent JavaScript: A Modern Introduction to Programming" by Marijn Haverbeke</div></li>
+        <li><div>"JavaScript: The Good Parts" by Douglas Crockford</div></li>
+        <li><div>"You Don't Known JS" by Kyle Simpson</div></li>
+        <li><div>"Programming JavaScript Applications: Robust Web Architecture with Node, HTML5, and<br/>Moderns JS Libraries" by Eric Elliott</div></li>
+        <li><div>"Efective JavaScript: 68 Specific Ways to Harness the Power of JavaScript" by David Herman</div></li>
+        <li><div>"JavaScript: The Definitive Guide" by David Flanagan</div></li>
+    </ol>
+    <script>
+        "use strict";
+        let flag = false;
+        let counter = 0;
+        let arr = [];
+        let element = null;
+        function changeColorClick(event) {
+            if (event.target == event.currentTarget)
+                return;
+            const backgroundColor = event.target.style.backgroundColor;
+            if((element != null) && (event.ctrlKey == false)) {
+                for (const index in arr) {
+                    arr[index].style.backgroundColor = "lightpink";
+                }
+                counter = 0;               
+            }
+            if ((event.target.style.backgroundColor == "orange")) {
+                event.target.style.backgroundColor = "lightpink";
+                return;
+            }
+            if (backgroundColor != "orange") {
+                event.target.style.backgroundColor = "orange";
+                if (event.shiftKey == true) {
+                    flag = true;
+                }
+            }
+            element = event.target;
+            arr[counter++] = element;
+        }
+
+        function changeColorMousemove(event) {
+            if (event.target == event.currentTarget)
+                return;
+            if (event.shiftKey == true)
+            {
+                element = event.target;
+                arr[counter++] = element;
+            }
+            if (flag) {
+                for (const index in arr) {
+                    arr[index].style.backgroundColor = "orange";
+                }
+                flag = false;
+            }
+        }
+
+        const list = document.getElementById("list");
+        list.addEventListener("click", changeColorClick);
+        list.addEventListener("mousemove", changeColorMousemove)
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            padding-left: 40px;
+        }
+        dl {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="list">
+        <li>This PC</li>
+        <dl id="This PC">
+            <dt>Local Disk (C:)</dt>
+            <ul id="Local Disk (C:)">
+                <li>Program Files</li>
+                <li>Users</li>
+                <li>Windows</li>
+            </ul>
+
+            <dt>Local Disk (D:)</dt>
+            <ul id="Local Disk (D:)">
+                <li>New folder 1</li>
+                <li>New folder 2</li>
+                <li>New folder 3</li>
+            </ul>
+            <dt>Local Disc (E:)</dt>
+        </dl>
+    </ul>
+    <script>
+        "use strict";
+        const list = document.getElementById("list");
+        list.addEventListener("click", showList);
+        function showList(event) {
+            const text = event.target.innerText;
+            const element = document.getElementById(text);
+            if (element.style.display == "none")
+                element.style.display = "block";
+            else
+                element.style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
